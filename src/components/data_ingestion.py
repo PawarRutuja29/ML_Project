@@ -7,6 +7,9 @@ import pandas as pd
 from sklearn.model_selection import train_test_split
 from dataclasses import dataclass
 
+from src.components.model_trainer import ModelTrainerConfig
+from src.components.model_trainer import ModelTrainer
+
 from src.components.data_transformation import DataTransformation
 
 @dataclass
@@ -23,6 +26,7 @@ class DataIngestion:
         logging.info("Entered the data ingestion method or component")
         try:
             df = pd.read_csv(r'D:\ML_Project\notebook\data\stud.csv')
+           
             logging.info("Read the dataset as dataframe")
 
             os.makedirs(os.path.dirname(self.ingestion_config.train_data_path),exist_ok=True)
@@ -45,10 +49,26 @@ class DataIngestion:
             raise CustomException(e,sys)
 
 if __name__ == "__main__":
+    print("Step 1: Main execution started")
+
     obj = DataIngestion()
+    print("Step 2: Data Ingestion object created")
+
     train_data,test_data = obj.initiate_data_ingestion()
+    print("Step 3: Data Ingestion completed")
+
 
     data_transformation = DataTransformation()
-    train_arr, test_arr, preprocessor_path = (data_transformation.initiate_data_transformation(train_data,test_data))
+    train_arr, test_arr, preprocessor_path = data_transformation.initiate_data_transformation(train_data,test_data)
+    print("Step 4: Data Transformation completed")
 
-    
+
+    modeltrainer = ModelTrainer()
+    print("Step 5: Model Trainer object created")
+
+    score = modeltrainer.initiate_model_trainer(
+        train_arr,
+        test_arr
+    )
+    print("Step 6: Model Training completed")
+    print("Final R2 Score:", score)
