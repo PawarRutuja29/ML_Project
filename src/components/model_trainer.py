@@ -47,12 +47,45 @@ class ModelTrainer:
                 "AdaBoost Regressor":AdaBoostRegressor()
             }
 
+            params={
+                "Linear Regression":{},
+                "K-Neighbors Regressor":{
+                    'n_neighbors':[3,5,7],
+                    'weights':['uniform','distance']
+                },
+                "Decision Tree":{
+                    'criterion':['squared_error','friedman_mse','absolute_error','poisson'],
+                    'max_depth':[3,5,10,None]
+                },
+                "Random Forest Regressor":{
+                    'n_estimators':[8,16,32,64,128,256],
+                    'max_depth':[None,5,10]
+                },
+                "XGBRegressor":{
+                    'learning_rate':[.1,.01,.05,.001],
+                    'n_estimators':[8,16,32,64,128,256],
+                    'max_depth':[3,5]
+                },
+            
+                "CatBoost Regressor":{
+                    'depth':[6,8,10],
+                    'learning_rate':[0.01,0.05,0.1],
+                    'iterations':[30,50,100]
+                },
+                "AdaBoost Regressor":{
+                    'learning_rate':[.1,.01,0.5,.001],
+                    'n_estimators':[8,16,32,64,125,256]
+                }
+
+            }
+
             model_report = evaluate_models(
                 X_train = X_train, 
                 y_train = y_train, 
                 X_test = X_test, 
                 y_test = y_test, 
-                models = models
+                models = models,
+                param = params
             )
 
             # To get best model name 
